@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethiopia Map Provider — Local Studio</title>
+  <link href="./vendor/maplibre-gl.css" rel="stylesheet" />
+  <link href="./style.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div id="map"></div>
+
+  <aside id="main-panel" class="panel">
+    <div class="panel-drag-handle"></div>
+    <div class="brand">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <h1>Ethiopia Map Studio</h1>
+        <span class="badge">100% Local</span>
+      </div>
+      <button id="panel-toggle-btn" class="panel-collapse-btn" title="Collapse/Expand Panel">▲</button>
+    </div>
+
+    <div class="search-box">
+      <input id="search-input" type="text" placeholder="Search places in Ethiopia (Addis, Mekelle...)" autocomplete="off" />
+      <button id="locate-btn" class="btn" title="Use My Location">GPS</button>
+      <div id="search-results" class="results-dropdown"></div>
+    </div>
+
+    <div id="panel-content" class="panel-content">
+      <div class="row">
+        <div style="flex:1">
+          <div class="section-label">Map Style</div>
+          <select id="style-select">
+            <option value="google-maps">google-maps</option>
+          </select>
+        </div>
+        <div style="padding-top:16px; display:flex; gap:4px;">
+          <button id="poi-toggle-btn" class="btn active">POIs</button>
+          <button id="tilt-toggle-btn" class="btn">3D</button>
+          <button id="sat-toggle-btn" class="btn">Satellite</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Routing & Multi-Route Optimization</div>
+        <div class="row" style="margin-bottom:6px">
+          <select id="route-mode">
+            <option value="direct">Direct Route (Valhalla)</option>
+            <option value="tsp">Optimize Stop Order (VROOM TSP)</option>
+            <option value="vrp2">2-Vehicle Fleet (VROOM VRP)</option>
+            <option value="pdp">Multi-Store Pickup & Delivery (PDP)</option>
+          </select>
+          <select id="costing-select" style="width:110px">
+            <option value="auto">Auto</option>
+            <option value="bicycle">Bike</option>
+            <option value="pedestrian">Walk</option>
+          </select>
+        </div>
+        <button id="pdp-demo-btn" class="btn" style="width:100%; margin-bottom:6px; background:#e8f0fe; color:#1a73e8; border-color:#c2e7ff; display:none;">⚡ Load 4-Store PDP Demo (Addis Ababa)</button>
+        <div class="row">
+          <button id="add-stop-btn" class="btn" style="flex:1">+ Click Map to Add Stops</button>
+          <button id="route-btn" class="btn btn-primary">Go</button>
+          <button id="clear-stops-btn" class="btn btn-danger">Clear</button>
+        </div>
+      </div>
+
+      <div id="stops-list" class="stops-list"></div>
+      <div id="summary-card" class="summary-card"></div>
+    </div>
+  </aside>
+
+  <div id="sat-card" class="sat-card" title="Toggle Satellite View">
+    <div class="sat-card-inner">
+      <span id="sat-card-text">Satellite</span>
+    </div>
+  </div>
+
+  <div id="status-bar" class="status-bar">Initializing local map engine...</div>
+
+  <script src="./vendor/maplibre-gl.js"></script>
+  <script src="./vendor/pmtiles.js"></script>
+  <script src="./app.js"></script>
+</body>
+
+</html>

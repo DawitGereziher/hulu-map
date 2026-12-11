@@ -1,0 +1,143 @@
+{
+  "version": 8,
+  "name": "versatiles-satellite",
+  "metadata": {
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "sources": {
+    "satellite": {
+      "type": "raster",
+      "tiles": [
+        "http://localhost:8090/v1/tiles/satellite/{z}/{x}/{y}.jpg"
+      ],
+      "minzoom": 0,
+      "maxzoom": 19,
+      "bounds": [
+        32.96722,
+        3.389192,
+        48.00545,
+        14.91626
+      ],
+      "attribution": "<a href=\"https://versatiles.org/sources/\">VersaTiles sources</a>"
+    },
+    "elevation": {
+      "type": "raster-dem",
+      "encoding": "terrarium",
+      "tiles": [
+        "http://localhost:8090/v1/tiles/elevation/{z}/{x}/{y}"
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        32.96722,
+        3.389192,
+        48.00545,
+        14.91626
+      ],
+      "attribution": "<a href=\"https://mapterhorn.com/attribution\">© Mapterhorn</a>",
+      "tileSize": 512
+    },
+    "elevation-terrain": {
+      "type": "raster-dem",
+      "encoding": "terrarium",
+      "tiles": [
+        "https://tiles.versatiles.org/tiles/elevation-raster/{z}/{x}/{y}"
+      ],
+      "minzoom": 0,
+      "maxzoom": 12,
+      "bounds": [
+        -180,
+        -85.051129,
+        180,
+        85.051129
+      ],
+      "attribution": "<a href=\"https://mapterhorn.com/attribution\">© Mapterhorn</a>",
+      "tileSize": 512
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#000"
+      },
+      "layout": {}
+    },
+    {
+      "id": "slot-below-raster",
+      "type": "background",
+      "paint": {
+        "background-opacity": 0
+      },
+      "layout": {}
+    },
+    {
+      "id": "satellite",
+      "type": "raster",
+      "source": "satellite",
+      "layout": {}
+    },
+    {
+      "id": "slot-below-symbols",
+      "type": "background",
+      "paint": {
+        "background-opacity": 0
+      },
+      "layout": {}
+    },
+    {
+      "id": "slot-below-labels",
+      "type": "background",
+      "paint": {
+        "background-opacity": 0
+      },
+      "layout": {}
+    },
+    {
+      "id": "hillshade",
+      "type": "hillshade",
+      "source": "elevation",
+      "paint": {
+        "hillshade-exaggeration": 0.1,
+        "hillshade-shadow-color": "rgb(0,0,0)",
+        "hillshade-highlight-color": "rgb(255,255,255)",
+        "hillshade-illumination-anchor": "map",
+        "hillshade-method": "combined",
+        "hillshade-illumination-direction": 315,
+        "hillshade-illumination-altitude": 45
+      },
+      "layout": {}
+    }
+  ],
+  "glyphs": "http://localhost:8090/v1/assets/fonts/{fontstack}/{range}.pbf",
+  "sprite": [
+    {
+      "id": "base",
+      "url": "http://localhost:8090/v1/assets/sprites/base"
+    },
+    {
+      "id": "icons",
+      "url": "http://localhost:8090/v1/assets/sprites/icons"
+    },
+    {
+      "id": "extras",
+      "url": "http://localhost:8090/v1/assets/sprites/extras"
+    }
+  ],
+  "terrain": {
+    "source": "elevation-terrain",
+    "exaggeration": 1
+  },
+  "sky": {
+    "horizon-color": "rgb(255,255,255)",
+    "fog-color": "rgb(255,255,255)",
+    "sky-horizon-blend": 0.8,
+    "horizon-fog-blend": 0.8,
+    "fog-ground-blend": 0.5,
+    "atmosphere-blend": 0
+  },
+  "projection": {
+    "type": "globe"
+  }
+}

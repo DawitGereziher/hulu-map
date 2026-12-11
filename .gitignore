@@ -1,0 +1,37 @@
+# Dependencies & build output
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Large geodata & generated artifacts (fetched/built, never committed — see data/README.md)
+*.mbtiles
+*.pmtiles
+*.osm.pbf
+*.tar
+*.tar.gz
+*.tgz
+*.sqlite
+*.db
+*.db-wal
+*.db-shm
+data/**
+!data/README.md

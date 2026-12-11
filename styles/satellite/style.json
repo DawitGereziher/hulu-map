@@ -1,0 +1,72 @@
+{
+	"version": 8,
+	"name": "versatiles-satellite",
+	"metadata": {
+		"license": "https://creativecommons.org/publicdomain/zero/1.0/"
+	},
+	"sources": {
+		"satellite": {
+			"type": "raster",
+			"tiles": [
+				"https://tiles.versatiles.org/tiles/satellite-raster/{z}/{x}/{y}"
+			],
+			"minzoom": 0,
+			"maxzoom": 19,
+			"bounds": [ -180, -85.051129, 180, 85.051129 ],
+			"attribution": "<a href=\"https://versatiles.org/sources/\">VersaTiles sources</a>"
+		}
+	},
+	"layers": [
+		{
+			"id": "background",
+			"type": "background",
+			"paint": {
+				"background-color": "#000"
+			}
+		},
+		{
+			"id": "slot-below-raster",
+			"type": "background",
+			"paint": {
+				"background-opacity": 0
+			}
+		},
+		{
+			"id": "satellite",
+			"type": "raster",
+			"source": "satellite"
+		},
+		{
+			"id": "slot-below-symbols",
+			"type": "background",
+			"paint": {
+				"background-opacity": 0
+			}
+		},
+		{
+			"id": "slot-below-labels",
+			"type": "background",
+			"paint": {
+				"background-opacity": 0
+			}
+		}
+	],
+	"glyphs": "https://tiles.versatiles.org/assets/glyphs/{fontstack}/{range}.pbf",
+	"sprite": [
+		{
+			"id": "base",
+			"url": "https://tiles.versatiles.org/assets/sprites/base"
+		}
+	],
+	"sky": {
+		"horizon-color": "rgb(255,255,255)",
+		"fog-color": "rgb(255,255,255)",
+		"sky-horizon-blend": 0.8,
+		"horizon-fog-blend": 0.8,
+		"fog-ground-blend": 0.5,
+		"atmosphere-blend": 0
+	},
+	"projection": {
+		"type": "globe"
+	}
+}
